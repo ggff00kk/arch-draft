@@ -1,5 +1,5 @@
 {
-  "rev": 7,
-  "mermaid": "flowchart TB\n  subgraph DEV[\"장치\"]\n    direction LR\n    R([\"레이더\"]) --> M([\"MCU\"])\n    M --- S[(\"캘리브레이션 정보 보관\")]\n  end\n  subgraph INST[\"설치 모드 · installation\"]\n    direction LR\n    P1[\"장착 높이\"] --> C[\"캘리브레이션 방식 선택\"]\n    P2[\"피치 각도\"] --> C\n    C --> C1[\"카메라 없이 높이·피치 추정\"]\n    C1 --> W{\"연산 위치\"}\n    W -->|\"장치 안\"| WA[\"MCU에서 계산\"]\n    W -->|\"장치 밖\"| WB[\"외부에서 계산 (미정)\"]\n    WA --> C2[\"캘리브레이션 정보 생성\"]\n    WB --> C2\n    C2 ==>|\"장치 안에 저장\"| S\n  end\n  subgraph FUNC[\"동작 모드 · functional\"]\n    direction LR\n    F1[\"레이더 프레임 취득\"] --> F2[\"MCU 연산\"] --> F3[\"출력\"]\n  end\n  S -.->|\"읽어서 사용\"| F2\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class DEV dev\n  class INST inst\n  class FUNC func\n  class W open\n",
-  "note": "확정: 캘리브레이션 정보는 장치 안에 보관하고 동작 모드에서 MCU가 읽어 씀. 아직 열린 것: 연산 위치(장치 안/밖)."
+  "rev": 8,
+  "mermaid": "flowchart TB\n  subgraph DEV[\"장치\"]\n    direction TB\n    R([\"레이더\"]) --> M([\"MCU\"])\n    M --- S[(\"캘리브레이션 정보\")]\n    subgraph F2[\"MCU 연산\"]\n      direction LR\n      RD[\"레이더 좌표\"] --> T[\"레이더 → 물리 좌표 변환\"]\n      T --> PH[\"물리 좌표\"]\n    end\n  end\n  subgraph INST[\"설치 모드 · installation\"]\n    direction LR\n    P1[\"장착 높이\"] --> C[\"캘리브레이션\"]\n    P2[\"피치 각도\"] --> C\n    C --> PR[\"변환 파라미터 결정\"]\n  end\n  PR ==>|\"저장\"| S\n  S -.->|\"파라미터\"| T\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  class DEV dev\n  class INST inst\n  class F2 func\n",
+  "note": "레이더 좌표 → 물리 좌표 변환의 파라미터가 설치(높이·피치)에 따라 달라지고, 그 파라미터는 장치 안에 저장해 동작 모드에서 씀."
 }
