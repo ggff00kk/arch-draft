@@ -1,5 +1,5 @@
 {
-  "rev": 5,
-  "mermaid": "flowchart TB\n  subgraph DEV[\"장치\"]\n    direction LR\n    R([\"레이더\"]) --> M([\"MCU\"])\n  end\n  subgraph INST[\"설치 모드 · installation\"]\n    direction LR\n    P1[\"장착 높이\"] --> C[\"캘리브레이션 방식 선택\"]\n    P2[\"피치 각도\"] --> C\n    C --> C1[\"카메라 없이 높이·피치 추정\"]\n    C1 --> C2[\"물리 좌표 ↔ 센서 좌표 정합\"]\n  end\n  subgraph FUNC[\"동작 모드 · functional\"]\n    direction LR\n    F1[\"레이더 프레임 취득\"] --> F2[\"MCU 연산\"] --> F3[\"출력\"]\n  end\n  C2 -.->|\"설치 결과\"| F2\n  M --- C\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  class DEV dev\n  class INST inst\n  class FUNC func\n",
-  "note": "설치 모드 = 장착 높이·피치에 따른 캘리브레이션(카메라 없이 높이/피치 추정, 물리-센서 좌표 정합). 동작 모드 = 그 결과를 써서 실제 운용."
+  "rev": 6,
+  "mermaid": "flowchart TB\n  subgraph DEV[\"장치\"]\n    direction LR\n    R([\"레이더\"]) --> M([\"MCU\"])\n  end\n  subgraph INST[\"설치 모드 · installation\"]\n    direction LR\n    P1[\"장착 높이\"] --> C[\"캘리브레이션 방식 선택\"]\n    P2[\"피치 각도\"] --> C\n    C --> C1[\"카메라 없이 높이·피치 추정\"]\n    C1 --> W{\"연산 위치\"}\n    W -->|\"장치 안\"| WA[\"MCU에서 계산\"]\n    W -->|\"장치 밖\"| WB[\"외부에서 계산 (미정)\"]\n    WA --> C2[\"캘리브레이션 정보\"]\n    WB --> C2\n  end\n  subgraph FUNC[\"동작 모드 · functional\"]\n    direction LR\n    F1[\"레이더 프레임 취득\"] --> F2[\"MCU 연산\"] --> F3[\"출력\"]\n  end\n  C2 -.->|\"사용\"| F2\n  M --- C\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class DEV dev\n  class INST inst\n  class FUNC func\n  class W open\n",
+  "note": "열린 결정: 캘리브레이션 연산을 장치 안(MCU)에서 할지 장치 밖에서 할지 미정. 그 뒤 나오는 캘리브레이션 정보의 보관 위치도 아직 안 정해짐."
 }
