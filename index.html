@@ -7,13 +7,14 @@
 <title>아키텍처 드래프트</title>
 <style>
   :root { color-scheme: light dark; }
-  body { margin:0; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif; background:#f7f7f8; color:#111; }
+  body { margin:0; -webkit-font-smoothing:antialiased; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif; background:#f7f7f8; color:#111; }
   @media (prefers-color-scheme: dark) { body { background:#141518; color:#eee; } }
   header { display:flex; align-items:baseline; gap:12px; padding:14px 20px; border-bottom:1px solid rgba(128,128,128,.25); }
   h1 { font-size:15px; margin:0; font-weight:700; letter-spacing:-.2px; }
   #stamp { font-size:12px; opacity:.55; margin-left:auto; font-variant-numeric: tabular-nums; }
-  #note { padding:8px 20px 0; font-size:13px; opacity:.75; white-space:pre-wrap; }
-  #canvas { padding:20px; overflow:auto; }
+  #note { padding:8px 26px 0; font-size:13px; opacity:.75; white-space:pre-wrap; }
+  #canvas { margin:20px; padding:28px; background:#fff; border-radius:18px; box-shadow:0 1px 2px rgba(16,24,40,.06), 0 12px 32px rgba(16,24,40,.08); overflow:auto; }
+  @media (prefers-color-scheme: dark) { #canvas { background:#1b1d22; box-shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.45); } }
   #canvas svg { max-width:100%; height:auto; }
 </style>
 </head>
@@ -21,9 +22,21 @@
 <header><h1>아키텍처 드래프트</h1><span id="stamp">연결 중…</span></header>
 <div id="note"></div>
 <div id="canvas"></div>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>
-mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+mermaid.initialize({
+  startOnLoad:false, securityLevel:'loose', theme:'base',
+  fontFamily:'Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif',
+  flowchart:{ curve:'basis', nodeSpacing:52, rankSpacing:70, padding:14, useMaxWidth:true },
+  themeVariables: dark ? {
+    background:'#141518', primaryColor:'#232a3d', primaryTextColor:'#eef1ff', primaryBorderColor:'#6f83d6',
+    lineColor:'#7d90e0', secondaryColor:'#2a2338', tertiaryColor:'#1d2a26', fontSize:'15px'
+  } : {
+    background:'#ffffff', primaryColor:'#f2f5ff', primaryTextColor:'#1a2033', primaryBorderColor:'#a3b1ee',
+    lineColor:'#96a6ea', secondaryColor:'#f8f0ff', tertiaryColor:'#eefaf3', fontSize:'15px'
+  }
+});
 const SOURCES = [
   'https://raw.githubusercontent.com/ggff00kk/arch-draft/master/data.json',
   'data.json'
