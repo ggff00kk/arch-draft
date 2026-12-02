@@ -1,5 +1,5 @@
 {
-  "rev": 10,
-  "mermaid": "flowchart LR\n  R([\"레이더\"]) --> M([\"MCU\"])\n  M --> S[(\"캘리브레이션 정보\")]\n  S --> T[\"레이더 → 물리 좌표 변환\"]\n  T --> P([\"물리 좌표\"])\n  H[\"설치: 높이·피치\"] -.-> S\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M,T dev\n  class H open\n",
-  "note": "설치(높이·피치) → 캘리브레이션 정보 → 변환 → 물리 좌표. 주황은 아직 안 정한 부분."
+  "rev": 11,
+  "mermaid": "flowchart LR\n  subgraph PCB[\"장치 · 한 PCB\"]\n    direction TB\n    R([\"레이더\"]) --> M[\"MCU\"]\n    M --> D1{\"1차 AI · 이진 분류\"}\n    D1 -->|\"true\"| UP[\"클라우드로 전송\"]\n    D1 -->|\"false\"| NO[\"보내지 않음\"]\n  end\n  UP --> C2[\"클라우드 · 2차 AI\"]\n  C2 --> OUT([\"결과\"])\n  INST[\"설치 모드 · 높이·피치 캘리브레이션\"] -.->|\"파라미터\"| M\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M dev\n  class D1,UP,C2 func\n  class INST open\n",
+  "note": "기능 모드: 레이더 → MCU → 1차 AI(이진) → true만 클라우드 → 2차 AI. 설치 모드는 캘리브레이션 파라미터로 MCU에 연결."
 }
