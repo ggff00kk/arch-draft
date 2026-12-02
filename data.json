@@ -1,5 +1,5 @@
 {
-  "rev": 9,
-  "mermaid": "flowchart TB\n  subgraph DEV[\"장치\"]\n    direction TB\n    R([\"레이더\"]) --> M([\"MCU\"])\n    M --- S[(\"캘리브레이션 정보\")]\n    subgraph F2[\"MCU 연산\"]\n      direction LR\n      RD[\"레이더 좌표\"] --> T[\"레이더 → 물리 좌표 변환\"]\n      T --> PH[\"물리 좌표\"]\n    end\n  end\n  subgraph INST[\"설치 모드 · installation\"]\n    direction LR\n    H[\"높이·피치 측정\"] --> C[\"캘리브레이션\"]\n    C --> PR[\"변환 파라미터 결정\"]\n  end\n  PR ==>|\"저장\"| S\n  S -.->|\"파라미터\"| T\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class DEV dev\n  class INST inst\n  class F2 func\n  class H open\n",
-  "note": "열린 것: 카메라 없이 높이·피치를 어떻게 측정할지. 변환 파라미터는 일단 높이·피치로 정해지는 것으로 가정."
+  "rev": 10,
+  "mermaid": "flowchart LR\n  R([\"레이더\"]) --> M([\"MCU\"])\n  M --> S[(\"캘리브레이션 정보\")]\n  S --> T[\"레이더 → 물리 좌표 변환\"]\n  T --> P([\"물리 좌표\"])\n  H[\"설치: 높이·피치\"] -.-> S\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M,T dev\n  class H open\n",
+  "note": "설치(높이·피치) → 캘리브레이션 정보 → 변환 → 물리 좌표. 주황은 아직 안 정한 부분."
 }
