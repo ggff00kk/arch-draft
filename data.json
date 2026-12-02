@@ -1,5 +1,5 @@
 {
-  "rev": 12,
-  "mermaid": "flowchart LR\n  subgraph PCB[\"장치 · 한 PCB\"]\n    direction TB\n    R([\"레이더\"]) --> M[\"MCU\"]\n    M --> D1{\"1차 AI · 이진 분류\"}\n    D1 -->|\"true\"| UP[\"클라우드로 전송\"]\n    D1 -->|\"false\"| NO[\"보내지 않음\"]\n  end\n  UP --> C2[\"클라우드 · 2차 AI\"]\n  C2 --> API([\"API\"])\n  API --> DASH([\"대시보드 (사용자)\"])\n  INST[\"설치 모드 · 높이·피치 캘리브레이션\"] -.->|\"파라미터\"| M\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M dev\n  class D1,UP,C2,API,DASH func\n  class INST open\n",
-  "note": "기능 모드: 레이더 → MCU → 1차 AI(이진) → true만 클라우드 → 2차 AI → API → 대시보드. 설치 모드는 파라미터로 MCU에 연결."
+  "rev": 13,
+  "mermaid": "flowchart LR\n  INST[\"설치 모드 · 높이·피치 캘리브레이션\"] ==>|\"선행 조건\"| M\n  subgraph PCB[\"장치 · 한 PCB\"]\n    direction TB\n    R([\"레이더\"]) --> M[\"MCU\"]\n    M --> D1{\"1차 AI · 이진 분류\"}\n    D1 -->|\"true\"| UP[\"클라우드로 전송\"]\n    D1 -->|\"false\"| NO[\"보내지 않음\"]\n  end\n  UP --> C2[\"클라우드 · 2차 AI\"]\n  C2 --> API([\"API\"])\n  API --> DASH([\"대시보드 (사용자)\"])\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M dev\n  class D1,UP,C2,API,DASH func\n  class INST open\n",
+  "note": "설치 모드가 기능 모드의 선행 조건. 기능 모드: 레이더 → MCU → 1차 AI(이진) → true만 클라우드 → 2차 AI → API → 대시보드."
 }
