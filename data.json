@@ -1,5 +1,5 @@
 {
-  "rev": 3,
-  "mermaid": "flowchart LR\n  subgraph DEV[\"장치\"]\n    direction TB\n    R[\"레이더\"] --> M[\"MCU\"]\n  end\n  classDef dev fill:#eef1ff,stroke:#a3b1ee,stroke-width:1.5px,color:#1a2033\n  class DEV dev",
+  "rev": 4,
+  "mermaid": "flowchart LR\n  subgraph DEV[\"장치\"]\n    direction TB\n    R([\"레이더\"]) --> M([\"MCU\"])\n  end\n  classDef dev fill:#eef1ff,color:#1a2033\n  class DEV dev",
   "note": "장치 하나 안에 레이더와 MCU가 붙어 있음."
 }

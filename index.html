@@ -16,6 +16,13 @@
   #canvas { margin:20px; padding:28px; background:#fff; border-radius:18px; box-shadow:0 1px 2px rgba(16,24,40,.06), 0 12px 32px rgba(16,24,40,.08); overflow:auto; }
   @media (prefers-color-scheme: dark) { #canvas { background:#1b1d22; box-shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.45); } }
   #canvas svg { max-width:100%; height:auto; }
+  #canvas svg .node rect, #canvas svg .node polygon, #canvas svg .node circle { rx:18px; ry:18px; stroke-width:0 !important; filter: drop-shadow(0 6px 16px rgba(16,24,40,.10)); }
+  #canvas svg .nodeLabel { font-weight:600; letter-spacing:-.2px; }
+  #canvas svg .cluster rect { rx:24px; ry:24px; stroke-width:1.5px !important; opacity:.9; }
+  #canvas svg .edgePath path, #canvas svg path.flowchart-link { stroke-width:1.8px !important; stroke-linecap:round; opacity:.8; }
+  #canvas svg marker path { opacity:.8; }
+  #canvas svg { animation: fade .45s ease-out; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
