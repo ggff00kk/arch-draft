@@ -7,8 +7,7 @@
 <title>아키텍처 드래프트</title>
 <style>
   :root { color-scheme: light dark; }
-  body { margin:0; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
-         background:#f7f7f8; color:#111; }
+  body { margin:0; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif; background:#f7f7f8; color:#111; }
   @media (prefers-color-scheme: dark) { body { background:#141518; color:#eee; } }
   header { display:flex; align-items:baseline; gap:12px; padding:14px 20px; border-bottom:1px solid rgba(128,128,128,.25); }
   h1 { font-size:15px; margin:0; font-weight:700; letter-spacing:-.2px; }
@@ -16,7 +15,6 @@
   #note { padding:8px 20px 0; font-size:13px; opacity:.75; white-space:pre-wrap; }
   #canvas { padding:20px; overflow:auto; }
   #canvas svg { max-width:100%; height:auto; }
-  .err { color:#c0392b; font-size:13px; white-space:pre-wrap; }
 </style>
 </head>
 <body>
@@ -26,24 +24,32 @@
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 <script>
 mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
-const RAW = 'https://raw.githubusercontent.com/ggff00kk/arch-draft/master/data.json';
-let last = null, seq = 0;
-async function tick(){
+const SOURCES = [
+  'https://raw.githubusercontent.com/ggff00kk/arch-draft/master/data.json',
+  'data.json'
+];
+let lastRev = -1, seq = 0;
+async function grab(base){
   try {
-    const r = await fetch(RAW + '?v=' + Date.now(), { cache:'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const r = await fetch(base + (base.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache:'no-store' });
+    if (!r.ok) return null;
     const d = await r.json();
-    const text = d.mermaid || 'flowchart LR\n  empty["아직 비어 있음"]';
-    document.getElementById('note').textContent = d.note || '';
-    if (text !== last) {
-      last = text;
-      const { svg } = await mermaid.render('d' + (++seq), text);
+    return (typeof d.rev === 'number') ? d : null;
+  } catch (e) { return null; }
+}
+async function tick(){
+  const got = await Promise.all(SOURCES.map(grab));
+  const best = got.filter(Boolean).sort((a,b) => b.rev - a.rev)[0];
+  if (!best) { document.getElementById('stamp').textContent = '연결 끊김'; return; }
+  document.getElementById('note').textContent = best.note || '';
+  if (best.rev !== lastRev) {
+    lastRev = best.rev;
+    try {
+      const { svg } = await mermaid.render('d' + (++seq), best.mermaid || 'flowchart LR\n  e["비어 있음"]');
       document.getElementById('canvas').innerHTML = svg;
-    }
-    document.getElementById('stamp').textContent = '마지막 갱신 ' + new Date().toLocaleTimeString('ko-KR');
-  } catch (e) {
-    document.getElementById('stamp').textContent = '연결 끊김';
+    } catch (e) { document.getElementById('canvas').textContent = '그림 오류: ' + e.message; }
   }
+  document.getElementById('stamp').textContent = '마지막 갱신 ' + new Date().toLocaleTimeString('ko-KR');
 }
 tick(); setInterval(tick, 2000);
 </script>

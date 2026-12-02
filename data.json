@@ -1,4 +1,5 @@
 {
+  "rev": 2,
   "mermaid": "flowchart LR\n  subgraph DEV[\"장치\"]\n    R[\"레이더\"] --> M[\"MCU\"]\n  end",
   "note": "장치 하나 안에 레이더와 MCU가 붙어 있음."
 }
