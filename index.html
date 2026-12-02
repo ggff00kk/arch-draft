@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>아키텍처 드래프트</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+         background:#f7f7f8; color:#111; }
+  @media (prefers-color-scheme: dark) { body { background:#141518; color:#eee; } }
+  header { display:flex; align-items:baseline; gap:12px; padding:14px 20px; border-bottom:1px solid rgba(128,128,128,.25); }
+  h1 { font-size:15px; margin:0; font-weight:700; letter-spacing:-.2px; }
+  #stamp { font-size:12px; opacity:.55; margin-left:auto; font-variant-numeric: tabular-nums; }
+  #note { padding:8px 20px 0; font-size:13px; opacity:.75; white-space:pre-wrap; }
+  #canvas { padding:20px; overflow:auto; }
+  #canvas svg { max-width:100%; height:auto; }
+  .err { color:#c0392b; font-size:13px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header><h1>아키텍처 드래프트</h1><span id="stamp">연결 중…</span></header>
+<div id="note"></div>
+<div id="canvas"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default' });
+let last = null, seq = 0;
+async function tick(){
+  try {
+    const r = await fetch('data.json?_=' + Date.now(), { cache:'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const text = d.mermaid || 'flowchart LR\n  empty["아직 비어 있음"]';
+    document.getElementById('note').textContent = d.note || '';
+    if (text !== last) {
+      last = text;
+      const { svg } = await mermaid.render('d' + (++seq), text);
+      document.getElementById('canvas').innerHTML = svg;
+    }
+    document.getElementById('stamp').textContent = '마지막 갱신 ' + new Date().toLocaleTimeString('ko-KR');
+  } catch (e) {
+    document.getElementById('stamp').textContent = '연결 끊김';
+  }
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>
