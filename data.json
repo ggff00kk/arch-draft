@@ -1,5 +1,5 @@
 {
-  "rev": 14,
-  "mermaid": "flowchart LR\n  APP([\"설치 앱 · 기사용\"]) -->|\"설치 진행\"| INST\n  INST[\"설치 모드 · 높이·피치 캘리브레이션\"] -->|\"기사가 완료 표시\"| DONE([\"설치 완료\"])\n  INST ==>|\"선행 조건\"| M\n  subgraph PCB[\"장치 · 한 PCB\"]\n    direction TB\n    R([\"레이더\"]) --> M[\"MCU\"]\n    M --> D1{\"1차 AI · 이진 분류\"}\n    D1 -->|\"true\"| UP[\"클라우드로 전송\"]\n    D1 -->|\"false\"| NO[\"보내지 않음\"]\n  end\n  UP --> C2[\"클라우드 · 2차 AI\"]\n  C2 --> API([\"API\"])\n  API --> DASH([\"대시보드 (사용자)\"])\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef open fill:#fff4e5,color:#1a2033,stroke:#f0b478\n  class R,M dev\n  class D1,UP,C2,API,DASH func\n  class INST open\n",
-  "note": "설치 앱(기사용)에서 설치를 진행하고, 기사가 완료를 누르면 설치 완료. 설치 결과는 장치 안 캘리브레이션 정보로 남아 기능 모드가 씀."
+  "rev": 15,
+  "mermaid": "flowchart TB\n  subgraph INST[\"설치 모드 · installation (선행)\"]\n    direction LR\n    APP([\"설치 앱 · 기사용\"]) --> HP[\"높이·피치 측정\"]\n    HP --> CAL[\"캘리브레이션 · 변환 파라미터 결정\"]\n    CAL --> DONE([\"설치 완료\"])\n  end\n  subgraph FUNC[\"기능 모드 · functional\"]\n    direction LR\n    subgraph PCB[\"장치 · 한 PCB\"]\n      direction TB\n      R([\"레이더\"]) --> M[\"MCU\"]\n      M --> D1{\"1차 AI · 이진 분류\"}\n      D1 -->|\"true\"| UP[\"클라우드로 전송\"]\n      D1 -->|\"false\"| NO[\"보내지 않음\"]\n    end\n    UP --> C2[\"클라우드 · 2차 AI\"] --> API([\"API\"]) --> DASH([\"대시보드 · 사용자\"])\n  end\n  CAL ==>|\"파라미터 저장\"| M\n  INST ==> FUNC\n  classDef dev fill:#eef1ff,color:#1a2033\n  classDef func fill:#eefaf3,color:#1a2033\n  classDef inst fill:#f3efff,color:#1a2033\n  class R,M dev\n  class D1,UP,C2,API,DASH func\n  class APP,HP,CAL,DONE inst\n",
+  "note": "위: 설치 모드(기사 앱 → 높이·피치 → 캘리브레이션). 아래: 기능 모드(레이더 → MCU → 1차 AI → 클라우드 2차 AI → API → 대시보드)."
 }
