@@ -1,4 +1,4 @@
 {
-  "mermaid": "flowchart LR\n  A[\"시작\"] --> B[\"말씀해 주시는 대로 채워집니다\"]",
-  "note": "여기에 구조를 그려 갑니다."
+  "mermaid": "flowchart LR\n  subgraph DEV[\"장치\"]\n    R[\"레이더\"] --> M[\"MCU\"]\n  end",
+  "note": "장치 하나 안에 레이더와 MCU가 붙어 있음."
 }
